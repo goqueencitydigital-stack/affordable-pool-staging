@@ -534,11 +534,10 @@ html:has(.figma-opening){--header-clearance:120px}
 main a:not([class]),.prose a,.planning-links a,.toc a{text-underline-offset:.19em}
 .skip:focus{position:fixed;left:12px;top:12px}
 .nav-group{display:flex;align-items:center}
-.nav>ul>li.nav-group>a,.figma-opening .nav>ul>li.nav-group>a{padding-right:3px}
-.nav>ul>li>.nav-toggle{display:grid;place-items:center;width:24px;min-height:44px;padding:0}
+.nav>ul>li>.nav-toggle{display:flex;align-items:center;gap:8px;min-height:44px}
+.nav>ul>li>.nav-toggle:is(.is-current,[aria-expanded=true]){color:var(--aqua-2)}
 .figma-opening .hdr .wrap{gap:10px}
-.figma-opening .nav>ul>li>a{font-size:clamp(.71rem,1vw,.8rem);padding-inline:8px}
-.figma-opening .nav>ul>li.nav-group>a{padding-right:3px}
+.figma-opening .nav>ul>li>:is(a,.nav-toggle){font-stretch:100%;letter-spacing:0;font-size:clamp(.71rem,1vw,.8rem);padding-inline:8px}
 .chevron{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 .nav-toggle[aria-expanded=true] .chevron{transform:rotate(225deg);margin-top:4px}
 .nav .dd{min-width:260px;max-width:330px;max-height:calc(100dvh - 118px);overscroll-behavior:contain}
