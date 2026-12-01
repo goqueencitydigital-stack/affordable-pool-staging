@@ -24,6 +24,7 @@
   if(btn&&mn){
     function menu(o,restore){
       mn.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);
+      d.body.classList.toggle('menu-open',o);
       btn.textContent=o?'CLOSE':'MENU';d.body.style.overflow=o?'hidden':'';
       if(restore)btn.focus();
     }
@@ -54,6 +55,11 @@
    and its whole content (text, buttons and photo) fits without scrolling */
 (function(){
   var h=document.querySelector('.hero');if(!h)return;var lw=0;
+  if(h.classList.contains('hero--figma')){
+    function headerState(){document.body.classList.toggle('past-opening',h.getBoundingClientRect().bottom<100)}
+    headerState();window.addEventListener('scroll',headerState,{passive:true});window.addEventListener('resize',headerState);
+    return;
+  }
   var c=h.querySelector('.copy'),m=h.querySelector('.media'),t=h.querySelector('h1'),l=h.querySelector('.lead'),f=h.querySelector('.facts');
   function fit(force){var w=window.innerWidth;if(!force&&w===lw)return;lw=w;
     var bar=document.querySelector('.mbar'),bh=(bar&&getComputedStyle(bar).display!=='none')?bar.offsetHeight:0;

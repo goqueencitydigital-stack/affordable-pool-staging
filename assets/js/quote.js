@@ -2,7 +2,7 @@
 (function(){
   var d=document,w=window,f=d.getElementById('quote');if(!f)return;
   var RELAY=f.dataset.relay, LIVE=/(^|\.)affordablepool\.com$/.test(location.hostname), SKEY='ap_quote_v1', t0=Date.now(), started=false, sending=false;
-  var qs=new URLSearchParams(location.search), qa=!LIVE&&qs.get('test')==='1';
+  var qs=new URLSearchParams(location.search);
   function $(s,c){return (c||f).querySelector(s)} function $$(s,c){return [].slice.call((c||f).querySelectorAll(s))}
   function track(ev,o){if(w.APtrack)w.APtrack(ev,o||{})}
 
@@ -53,12 +53,11 @@
     return ok}
 
   var msg=$('#form-msg'), sub=$('#submit');
-  var buttonText=!LIVE&&!qa?'Validate Preview Form':'Send My Estimate Request';
+  var buttonText=!LIVE?'Validate Preview Form':'Send My Estimate Request';
   sub.textContent=buttonText;
   f.addEventListener('submit',async function(e){e.preventDefault();if(sending)return;msg.className='form-msg';msg.textContent='';
     if(!validate()){msg.className='form-msg err';msg.textContent='Please check the highlighted fields. Everything you entered has been kept.';return}
-    if(!LIVE&&!qa){msg.textContent='The preview form passed validation. No estimate request was sent.';return}
-    if(qa&&!/^\[TEST\]/i.test(val('message'))){msg.textContent='Start the message with [TEST] and use sample details to run a review test.';return}
+    if(!LIVE){msg.textContent='The preview form passed validation. No estimate request was sent.';return}
     if(preparing&&(plan()==='renovation'||plan()==='unsure')){msg.textContent='Please wait for your photos to finish preparing.';return}
     var attr={};try{attr=JSON.parse(localStorage.getItem('ap_attr')||'{}')}catch(e){}
     var p=plan(), att=$$('input[name=attention]:checked').map(function(c){return c.value}).join(', ');
