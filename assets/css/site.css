@@ -187,6 +187,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .steps.light .st{background:#fff;border-color:var(--line)}.steps.light .st .n{color:var(--blue)}.steps.light .st h3{color:var(--navy)}.steps.light .st p{color:var(--muted)}
 /* reviews */
 .reviews{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.reviews:has(>.rev:only-child){grid-template-columns:minmax(0,760px);justify-content:center}
 .rev{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:var(--shadow)}
 .rev blockquote{margin:0 0 14px;font-size:1.02rem}
 .rev .who{font-weight:800;color:var(--navy)}.rev .src{font-size:.82rem;color:var(--muted)}
