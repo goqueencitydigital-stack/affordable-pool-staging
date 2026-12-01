@@ -1,4 +1,4 @@
-/* Affordable Pool site script: menu, attribution, analytics events (no PII), before/after sliders */
+/* Affordable Pool site script: menu, attribution and analytics events (no PII) */
 (function(){
   var d=document, w=window;
   w.dataLayer=w.dataLayer||[];
@@ -42,13 +42,6 @@
     else if(h.indexOf('get-a-quote')>-1)push('estimate_cta_click',{link_location:el.dataset.loc||'body',cta_text:(el.textContent||'').trim().slice(0,60)});
   });
 
-  /* before/after: works by drag, keyboard (range input) and Before/After/Compare buttons */
-  d.querySelectorAll('.ba').forEach(function(ba){
-    var r=ba.querySelector('input[type=range]'), ctl=ba.parentNode.querySelector('.ba-ctl');
-    function set(v,b){ba.style.setProperty('--pos',v+'%');r.value=v;if(ctl)ctl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v==b?'true':'false')})}
-    r.addEventListener('input',function(){set(r.value,'')});
-    if(ctl)ctl.querySelectorAll('button').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.v,x.dataset.v)})});
-  });
 })();
 
 /* hero fills exactly the visible screen below the header/breadcrumbs (and above the mobile action bar),
