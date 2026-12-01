@@ -323,6 +323,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .branch{display:none}.branch.on{display:block}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .form-msg{display:none;border-radius:10px;padding:16px 18px;margin-top:14px;font-weight:600}
+.form-msg:not(:empty){display:block;background:#e7f4f8;color:#0a3346}
 .form-msg.err{display:block;background:#fdecea;color:#7a1c16;border:1px solid #f3b8b3}
 .done{display:none;text-align:center;padding:30px 10px}
 .done.on{display:block}

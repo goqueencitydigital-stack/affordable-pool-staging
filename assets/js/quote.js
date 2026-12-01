@@ -35,12 +35,12 @@
   f.addEventListener('input',function(){save();if(!started){started=true;track('form_start',{plan:plan()||'none'})}});
 
   /* photos: compress in the browser to keep uploads small (max 4 photos) */
-  var photos=[], pin=$('#photos'), plist=$('#photo-list');
+  var photos=[], preparing=false, photoBatch=0, pin=$('#photos'), plist=$('#photo-list');
   function compress(file){return new Promise(function(res){
     if(!/^image\//.test(file.type)){res(null);return}
-    var rd=new FileReader();rd.onload=function(){var img=new Image();img.onload=function(){var M=1600,s=Math.min(1,M/Math.max(img.width,img.height)),c=d.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',.82);res({name:file.name.replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:u.split(',')[1]})};img.onerror=function(){res(null)};img.src=rd.result};rd.readAsDataURL(file)})}
-  if(pin)pin.addEventListener('change',function(){var fs=[].slice.call(pin.files,0,4);photos=[];plist.textContent=fs.length?'Preparing '+fs.length+' photo(s)…':'';
-    Promise.all(fs.map(compress)).then(function(r){photos=r.filter(Boolean);plist.textContent=photos.length?photos.length+' photo(s) ready: '+photos.map(function(p){return p.name}).join(', '):'';if(pin.files.length>4)plist.textContent+=' (first 4 kept)'})});
+    var rd=new FileReader();rd.onerror=function(){res(null)};rd.onabort=function(){res(null)};rd.onload=function(){var img=new Image();img.onload=function(){try{var M=1600,s=Math.min(1,M/Math.max(img.width,img.height)),c=d.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',.82);res({name:file.name.replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:u.split(',')[1]})}catch(e){res(null)}};img.onerror=function(){res(null)};img.src=rd.result};rd.readAsDataURL(file)})}
+  if(pin)pin.addEventListener('change',function(){var fs=[].slice.call(pin.files,0,4),batch=++photoBatch;photos=[];preparing=fs.length>0;plist.textContent=fs.length?'Preparing '+fs.length+' photo(s)…':'';
+    Promise.all(fs.map(compress)).then(function(r){if(batch!==photoBatch)return;preparing=false;photos=r.filter(Boolean);plist.textContent=photos.length?photos.length+' photo(s) ready: '+photos.map(function(p){return p.name}).join(', '):(fs.length?'No photos could be prepared. Please try a JPEG or PNG.':'');if(pin.files.length>4)plist.textContent+=' (first 4 kept)'})});
 
   function val(n){var el=f.elements[n];if(!el)return'';if(el.length&&el[0]&&el[0].type==='radio'){var c=$('input[name="'+n+'"]:checked');return c?c.value:''}return (el.value||'').trim()}
   function validate(){var ok=true,first=null;$$('.field').forEach(function(fl){fl.classList.remove('bad')});
@@ -53,25 +53,40 @@
     return ok}
 
   var msg=$('#form-msg'), sub=$('#submit');
-  if(!LIVE&&!qa)sub.textContent='Validate Preview Form';
-  f.addEventListener('submit',function(e){e.preventDefault();if(sending)return;msg.className='form-msg';msg.textContent='';
+  var buttonText=!LIVE&&!qa?'Validate Preview Form':'Send My Estimate Request';
+  sub.textContent=buttonText;
+  f.addEventListener('submit',async function(e){e.preventDefault();if(sending)return;msg.className='form-msg';msg.textContent='';
     if(!validate()){msg.className='form-msg err';msg.textContent='Please check the highlighted fields. Everything you entered has been kept.';return}
     if(!LIVE&&!qa){msg.textContent='The preview form passed validation. No estimate request was sent.';return}
     if(qa&&!/^\[TEST\]/i.test(val('message'))){msg.textContent='Start the message with [TEST] and use sample details to run a review test.';return}
+    if(preparing&&(plan()==='renovation'||plan()==='unsure')){msg.textContent='Please wait for your photos to finish preparing.';return}
     var attr={};try{attr=JSON.parse(localStorage.getItem('ap_attr')||'{}')}catch(e){}
     var p=plan(), att=$$('input[name=attention]:checked').map(function(c){return c.value}).join(', ');
     var data={plan:p,name:val('name'),phone:val('phone'),email:val('email'),town:val('town'),zip:val('zip'),address:val('address'),callTime:val('callTime'),message:val('message'),
       facilityType:val('facilityType'),facilityName:val('facilityName'),service:val('service'),closureWindow:val('closureWindow'),role:val('role'),
       poolType:val('poolType'),package:val('package'),shape:val('shape'),timing:val('timing'),budget:val('budget'),owner:val('owner'),attention:att,project:val('project'),
       page:location.href.split('?')[0],sourcePage:sessionStorage.getItem('ap_source_page')||'',
-      attribution:{landing:attr.landing||'',campaign_landing:attr.campaign_landing||'',referrer:attr.referrer||'',utm_source:attr.utm_source||'',utm_medium:attr.utm_medium||'',utm_campaign:attr.utm_campaign||'',utm_term:attr.utm_term||'',utm_content:attr.utm_content||'',gclid:attr.gclid||'',fbclid:attr.fbclid||'',msclkid:attr.msclkid||''},
+      attribution:{landing:attr.landing||'',sourcePage:sessionStorage.getItem('ap_source_page')||'',campaign_landing:attr.campaign_landing||'',referrer:attr.referrer||'',utm_source:attr.utm_source||'',utm_medium:attr.utm_medium||'',utm_campaign:attr.utm_campaign||'',utm_term:attr.utm_term||'',utm_content:attr.utm_content||'',gclid:attr.gclid||'',fbclid:attr.fbclid||'',msclkid:attr.msclkid||''},
       elapsedMs:Date.now()-t0,spam:val('website'),photos:p==='renovation'||p==='unsure'?photos:[],
       test:qs.get('test')==='1'||/\[TEST\]/i.test(val('message')),staging:!LIVE};
     sending=true;sub.disabled=true;sub.textContent='Sending…';
+    var dupeKey='';
+    try {
+      var bits=Object.keys(data).filter(function(k){return !['page','sourcePage','attribution','elapsedMs','spam'].includes(k)}).map(function(k){
+        return k==='email'?data[k].toLowerCase():k==='phone'?data[k].replace(/\D/g,''):data[k];
+      });
+      var digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(bits)));
+      dupeKey='ap_sent_'+Array.from(new Uint8Array(digest),function(v){return v.toString(16).padStart(2,'0')}).join('');
+      var prior=JSON.parse(sessionStorage.getItem(dupeKey)||'null');
+      if(prior&&Date.now()-prior.time<15*60*1000){
+        msg.textContent='You already sent this request. Your reference is '+prior.ref+'.';sending=false;sub.disabled=false;sub.textContent=buttonText;return;
+      }
+    }catch(ignore){}
     fetch(RELAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){
-      if(!j||!j.success)throw new Error((j&&j.error)||'not accepted');
+      if(!j||!j.success||!j.ref||typeof j.photos!=='number')throw new Error((j&&j.error)||'not accepted');
+      try{if(dupeKey)sessionStorage.setItem(dupeKey,JSON.stringify({ref:j.ref,time:Date.now()}))}catch(ignore){}
       track('lead_submitted',{plan:p,has_photos:data.photos.length>0});
       sessionStorage.removeItem(SKEY);f.hidden=true;var dn=d.getElementById('done');dn.classList.add('on');var ref=d.getElementById('ref');if(ref)ref.textContent=j.ref||'';dn.scrollIntoView({behavior:'smooth',block:'start'});
-    }).catch(function(){sending=false;sub.disabled=false;sub.textContent='Send My Estimate Request';msg.className='form-msg err';msg.innerHTML='We could not send your request just now. Your answers are saved — please try again, or call <a href="tel:+18887807665">888-780-7665</a>.';track('lead_error',{plan:p})});
+    }).catch(function(){sending=false;sub.disabled=false;sub.textContent=buttonText;msg.className='form-msg err';msg.innerHTML='We could not send your request just now. Your answers are saved — please try again, or call <a href="tel:+18887807665">888-780-7665</a>.';track('lead_error',{plan:p})});
   });
 })();
