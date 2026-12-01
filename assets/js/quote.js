@@ -24,6 +24,9 @@
   });
   $$('input[name=attention]').forEach(function(cb){if(cb.value===qs.get('attention'))cb.checked=true});
 
+  /* single-step form: optional extras sit in an inline expander; open it if anything inside is already filled */
+  var more=d.getElementById('more-details');
+  if(more&&$$('input,select,textarea',more).some(function(el){return el.type==='checkbox'?el.checked:(el.type!=='file'&&el.value)}))more.open=true;
   function plan(){var r=$('input[name=plan]:checked');return r?r.value:''}
   function showBranch(){var p=plan();$$('.branch').forEach(function(b){var on=b.dataset.plan.split(' ').indexOf(p)>-1;b.classList.toggle('on',on);$$('[data-req]',b).forEach(function(x){x.required=on});if(!on)$$('.field',b).forEach(function(fl){fieldError(fl,false)})});
     if(p)fieldError($('#plan-field'),false);}

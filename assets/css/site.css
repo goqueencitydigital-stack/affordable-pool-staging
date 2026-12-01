@@ -329,11 +329,11 @@ section{padding:clamp(56px,8vw,104px) 0}
 .ftr .fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;list-style:none;padding:0 0 28px;margin:0 0 36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .ftr .fnav a{font-family:var(--h);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;color:#fff}
 .ftr .fgrid2{display:grid;grid-template-columns:1fr 300px;gap:40px}
-.ftr h4{font-family:var(--h);font-stretch:118%;font-weight:900;text-transform:uppercase;color:#fff;margin:0 0 12px;font-size:1rem;letter-spacing:.03em}
+.ftr h4,.ftr .fh{font-family:var(--h);font-stretch:118%;font-weight:900;text-transform:uppercase;color:#fff;margin:0 0 12px;font-size:1rem;letter-spacing:.03em}
 .ftr .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 24px;list-style:none;padding:0;margin:0 0 28px}
 .ftr .fcols li{padding:3px 0}
 .ftr .contact{background:var(--blue);border-radius:12px;padding:24px;color:#fff;align-self:start}
-.ftr .contact h4{font-size:.9rem;margin:16px 0 4px}.ftr .contact h4:first-child{margin-top:0}
+.ftr .contact h4,.ftr .contact .fh{font-size:.9rem;margin:16px 0 4px}.ftr .contact h4:first-child,.ftr .contact .fh:first-child{margin-top:0}
 .ftr .contact a,.ftr .contact p{color:#fff;margin:0}.ftr .contact a.btn{color:var(--navy);width:100%}
 .ftr .wordmark{font-family:var(--h);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,6.6vw,6rem);line-height:.9;text-align:center;background:linear-gradient(180deg,#5d7b87 0%,rgba(2,28,38,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:40px 0 0;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
 .ftr .legal{border-top:1px solid rgba(255,255,255,.12);padding:18px 0 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem}
@@ -513,7 +513,7 @@ body[data-interior]{--navy:#0b3442;--navy-2:#0d4250;--ink:#071f29;--text:#153643
 [data-interior][data-page-kind=post] .article h2{text-wrap:pretty}
 /* The homepage's centered opening, adapted to photographs without overlaying copy. */
 .hero.hero--panorama{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) minmax(150px,.67fr);height:100svh;min-height:100svh;background:#0a2834}
-[data-interior] .hero.hero--panorama .copy{padding:calc(clamp(68px,7.5vw,104px) + 22px) 24px clamp(25px,4svh,47px);align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 115%,#21677a 0%,#103e50 55%,#0a2834 93%);border-bottom:1px solid #76c2d458}
+.hero.hero--panorama .copy{padding:calc(clamp(68px,7.5vw,104px) + 22px) 24px clamp(25px,4svh,47px);align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 115%,#21677a 0%,#103e50 55%,#0a2834 93%);border-bottom:1px solid #76c2d458}
 .hero--panorama .copy .panorama-inner{width:min(100%,1120px);max-width:none}
 .hero--panorama .chip{border:1px solid #76c2d466;background:#14495a;color:#edfaff;margin-bottom:15px}
 .hero--panorama h1{font-size:clamp(2rem,min(4.65vw,7.7svh),4.6rem);font-stretch:120%;line-height:.99;letter-spacing:-.025em;margin:0 auto .25em;color:#f3ffff}
@@ -539,11 +539,11 @@ body[data-interior]{--navy:#0b3442;--navy-2:#0d4250;--ink:#071f29;--text:#153643
   .hero--panorama .lead{max-width:64ch}
 }
 @media(max-width:1160px){
-  [data-interior] .hero.hero--panorama .copy{padding-top:calc(var(--hdr) + 20px)}
+  .hero.hero--panorama .copy{padding-top:calc(var(--hdr) + 20px)}
 }
 @media(max-width:600px){
   .hero.hero--panorama{grid-template-rows:minmax(min-content,1fr) clamp(164px,37svh,360px)}
-  [data-interior] .hero.hero--panorama .copy{padding-inline:18px;padding-bottom:22px}
+  .hero.hero--panorama .copy{padding-inline:18px;padding-bottom:22px}
   .hero--panorama h1{font-size:clamp(1.64rem,7.2vw,2.55rem);font-stretch:114%;line-height:1.04}
   .hero--panorama .chip{font-size:.65rem;margin-bottom:10px}
   .hero--panorama .lead{font-size:1rem;line-height:1.45}
@@ -551,7 +551,7 @@ body[data-interior]{--navy:#0b3442;--navy-2:#0d4250;--ink:#071f29;--text:#153643
 }
 @media(max-width:600px) and (max-height:760px){
   .hero.hero--panorama{grid-template-rows:minmax(min-content,1fr) clamp(142px,31svh,235px)}
-  [data-interior] .hero.hero--panorama .copy{padding-top:calc(var(--hdr) + 11px);padding-bottom:16px}
+  .hero.hero--panorama .copy{padding-top:calc(var(--hdr) + 11px);padding-bottom:16px}
   .hero--panorama .lead{font-size:.94rem}
 }
 .planning-guide{background:#e9f5f6;border-block:1px solid #d3e7ea;padding-block:clamp(46px,6vw,88px);scroll-margin-top:110px}
@@ -688,4 +688,49 @@ main a:not([class]),.prose a,.planning-links a,.toc a{text-underline-offset:.19e
   html{scroll-behavior:auto}
   .hdr,.card{transition:none}
   .card:hover{transform:none}
+}
+
+/* Audit fixes: shared proof block and shape outline section */
+.proof{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.proof .rev{margin:0}
+.proof .gbp{display:flex;flex-direction:column;gap:12px}
+.proof .gbp p{margin:0}
+.shape-outline{max-width:520px;margin:0 auto;background:linear-gradient(#e3f6f8,#b8e3ec);padding:24px}
+.shape-outline svg{width:100%;height:auto;display:block}
+@media(max-width:800px){.proof{grid-template-columns:minmax(0,1fr)}}
+/* No photographs behind headings: the homepage services band uses the same tinted tile texture as interior pages. */
+.home-services.tilebg{background-color:#17596b;background-image:linear-gradient(155deg,#124555e8,#247788e0),url("../img/figma/tiles.webp");background-size:cover,480px auto;background-position:center}
+@media(max-width:900px){.home-services.tilebg{padding-top:56px;background-size:cover,300px auto}}
+
+/* Compact single-step quote form (owner rule: fits about one phone screen) */
+.qform .fgrid>.branch{grid-column:1/-1}.qform .fgrid>.branch:not(.on){display:none}
+.qform details.more{border:1px solid var(--line);border-radius:4px;margin:0 0 18px;background:#fff}
+.qform details.more>summary{cursor:pointer;font-weight:700;color:var(--navy);padding:12px 14px;min-height:44px;list-style-position:inside}
+.qform details.more[open]>summary{border-bottom:1px solid var(--line)}
+.qform details.more>.branch,.qform details.more>fieldset{padding:12px 14px 0}
+.qform details.more fieldset{margin-bottom:14px}
+.qform details.more .branch fieldset{background:none;border:0;padding:0}
+.qform .checks-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.qform .checks-grid label{min-height:0;padding:10px 12px}
+.qform .field textarea{min-height:84px}
+@media (max-width:640px){
+ .estimate-section{padding-top:24px}
+ .qform{padding:16px 14px}
+ .qform fieldset{margin-bottom:14px}
+ .qform legend{margin-bottom:8px;font-size:1rem}
+ .qform .form-intro{margin:0 0 8px;font-size:.85rem}
+ .qform .staging-note{padding:8px 10px;font-size:.82rem;margin-bottom:10px}
+ .qform>fieldset>.plans{grid-template-columns:1fr 1fr;gap:8px}
+ .qform>fieldset>.plans label{padding:10px;min-height:48px;gap:8px;align-items:center}
+ .qform>fieldset>.plans small{display:none}
+ .qform>fieldset>.plans b{font-size:.9rem;line-height:1.2}
+ .qform .plans input:is([type=radio],[type=checkbox]){margin:0}
+ .qform .fgrid{grid-template-columns:1fr 1fr;gap:10px}
+ .qform .fgrid>.field:not(.half){grid-column:1/-1}
+ .qform .field label{font-size:.86rem;margin-bottom:3px}
+ .qform .field :is(input,select){padding:9px 12px;min-height:46px}
+ .qform .field textarea{min-height:72px;padding:9px 12px}
+ .qform details.more{margin-bottom:14px}
+ .qform #submit{min-height:50px}
+ .qform p.small{margin-top:6px!important;font-size:.8rem}
 }
