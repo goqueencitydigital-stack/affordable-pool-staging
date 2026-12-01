@@ -107,31 +107,14 @@
 
 })();
 
-/* hero fills exactly the visible screen below the header/breadcrumbs (and above the mobile action bar),
-   and its whole content (text, buttons and photo) fits without scrolling */
+/* Keep the header legible beyond the opening without resizing or hiding hero copy. */
 (function(){
-  var h=document.querySelector('.hero');if(!h)return;var lw=0;
-  if(h.classList.contains('hero--figma')){
-    function headerState(){document.body.classList.toggle('past-opening',h.getBoundingClientRect().bottom<100)}
-    headerState();window.addEventListener('scroll',headerState,{passive:true});window.addEventListener('resize',headerState);
-    return;
+  var h=document.querySelector('.hero');if(!h)return;
+  function headerState(){
+    var clearance=document.querySelector('.hdr').offsetHeight;
+    document.body.classList.toggle('past-opening',h.getBoundingClientRect().bottom<=clearance);
   }
-  var c=h.querySelector('.copy'),m=h.querySelector('.media'),t=h.querySelector('h1'),l=h.querySelector('.lead'),f=h.querySelector('.facts');
-  function fit(force){var w=window.innerWidth;if(!force&&w===lw)return;lw=w;
-    var bar=document.querySelector('.mbar'),bh=(bar&&getComputedStyle(bar).display!=='none')?bar.offsetHeight:0;
-    var top=h.getBoundingClientRect().top+window.scrollY,avail=Math.max(380,window.innerHeight-top-bh);
-    document.documentElement.style.setProperty('--hero-h',avail+'px');
-    if(!c||!t)return;
-    var stacked=getComputedStyle(h).flexDirection==='column',mediaMin=stacked?Math.min(230,Math.round(avail*.32)):0;
-    [t,l].forEach(function(e){if(e)e.style.fontSize=''});if(f)f.style.display='';if(l)l.style.display='';c.style.paddingTop=c.style.paddingBottom='';
-    if(m&&stacked)m.style.minHeight=mediaMin+'px';
-    function over(){return c.scrollHeight+mediaMin>avail}
-    var base=parseFloat(getComputedStyle(t).fontSize),lb=l?parseFloat(getComputedStyle(l).fontSize):0,k=1;
-    if(over()&&f&&!stacked)f.style.display='none';
-    if(over()){c.style.paddingTop=c.style.paddingBottom=(stacked?'18px':'28px')}
-    while(over()&&k>.72&&base*k>24){k-=.05;t.style.fontSize=Math.max(23,base*k)+'px';if(l)l.style.fontSize=Math.max(14,lb*Math.max(k,.85))+'px'}
-    if(over()&&stacked&&m){mediaMin=Math.max(150,avail-c.scrollHeight);m.style.minHeight=mediaMin+'px'}
-  }
-  fit(true);window.addEventListener('resize',function(){fit(false)});window.addEventListener('orientationchange',function(){setTimeout(function(){fit(true)},250)});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit(true)});
+  headerState();
+  window.addEventListener('scroll',headerState,{passive:true});
+  window.addEventListener('resize',headerState,{passive:true});
 })();
