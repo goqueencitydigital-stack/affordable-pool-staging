@@ -12,9 +12,9 @@
     if(!el.name||el.type==='file'||el.name==='website')return;
     if(saved[el.name]!==undefined){if(el.type==='radio'||el.type==='checkbox')el.checked=(saved[el.name]===el.value)||(el.type==='checkbox'&&saved[el.name]===true);else el.value=saved[el.name];}
   });
-  var map={plan:'plan',service:'service',package:'package',project:'project',town:'town',shape:'shape',pooltype:'poolType',facility:'facilityType',attention:'attention'};
+  var map={plan:'plan',service:'service',package:'package',project:'project',town:'town',shape:'shape',pooltype:'poolType',facility:'facilityType'};
   Object.keys(map).forEach(function(k){var v=qs.get(k);if(!v)return;var n=map[k];
-    var radios=$$('input[name="'+n+'"]');
+    var radios=$$('input[type="radio"][name="'+n+'"]');
     if(radios.length){radios.forEach(function(r){if(r.value===v)r.checked=true});return;}
     var el=f.elements[n];if(!el)return;
     if(n==='service'&&v==='Commercial pool maintenance')v='Commercial pool maintenance plan';
@@ -22,7 +22,9 @@
     if(el.tagName==='SELECT'&&![].some.call(el.options,function(o){return o.value===v}))return;
     el.value=v;
   });
-  $$('input[name=attention]').forEach(function(cb){if(cb.value===qs.get('attention'))cb.checked=true});
+  var attention=qs.get('attention'), oldAttention=new Map([['Pool resurfacing','Resurfacing'],['Decks & patios','Deck / patio'],['Safety covers','Safety cover']]);
+  attention=oldAttention.get(attention)||attention;
+  $$('input[name=attention]').forEach(function(cb){cb.checked=cb.value===attention||saved['attention:'+cb.value]===true});
 
   /* single-step form: optional extras sit in an inline expander; open it if anything inside is already filled */
   var more=d.getElementById('more-details');
@@ -33,7 +35,6 @@
   showBranch();
   function save(){var o={};$$('input,select,textarea').forEach(function(el){if(!el.name||el.type==='file'||el.name==='website')return;if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else if(el.type==='checkbox'){if(el.name==='attention'){o['attention:'+el.value]=el.checked}else o[el.name]=el.checked}else o[el.name]=el.value});
     try{sessionStorage.setItem(SKEY,JSON.stringify(o))}catch(ignore){}}
-  $$('input[name=attention]').forEach(function(c){if(saved['attention:'+c.value])c.checked=true});
   f.addEventListener('change',function(e){if(e.target.name==='plan'){showBranch();track('form_plan_selected',{plan:plan()})}save()});
   f.addEventListener('input',function(e){var fl=e.target.closest('.field');if(fl&&fl.classList.contains('bad')&&e.target.name!=='plan'&&!invalid(e.target))fieldError(fl,false);save();if(!started){started=true;track('form_start',{plan:plan()||'none'})}});
 

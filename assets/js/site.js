@@ -22,7 +22,7 @@
   /* menu */
   var btn=d.querySelector('.menu-btn'), mn=d.getElementById('mnav');
   if(btn&&mn){
-    var outside=d.querySelectorAll('main, .hdr .logo, .skip, body > .crumbs, .ftr, .mbar');
+    var outside=d.querySelectorAll('main, .hdr .logo, .mobile-header-call, .skip, body > .crumbs, .ftr, .mbar');
     function menu(o,restore){
       mn.hidden=!o;mn.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);
       d.body.classList.toggle('menu-open',o);
