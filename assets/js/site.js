@@ -109,12 +109,65 @@
 
 /* Keep the header legible beyond the opening without resizing or hiding hero copy. */
 (function(){
-  var h=document.querySelector('.hero');if(!h)return;
-  function headerState(){
-    var clearance=document.querySelector('.hdr').offsetHeight;
-    document.body.classList.toggle('past-opening',h.getBoundingClientRect().bottom<=clearance);
+  var h=document.querySelector('.hero'), hdr=document.querySelector('.hdr'), observer;
+  if(!h||!hdr||!('IntersectionObserver' in window)){
+    document.body.classList.add('past-opening');
+    return;
   }
-  headerState();
-  window.addEventListener('scroll',headerState,{passive:true});
-  window.addEventListener('resize',headerState,{passive:true});
+  function observe(){
+    var clearance=hdr.offsetHeight;
+    document.body.classList.toggle('past-opening',h.getBoundingClientRect().bottom<=clearance);
+    if(observer)observer.disconnect();
+    observer=new IntersectionObserver(function(entries){
+      var e=entries[0];
+      document.body.classList.toggle('past-opening',!e.isIntersecting&&e.boundingClientRect.bottom<=(e.rootBounds?e.rootBounds.top:clearance));
+    },{rootMargin:'-'+clearance+'px 0px 0px 0px'});
+    observer.observe(h);
+  }
+  observe();
+  if('ResizeObserver' in window)new ResizeObserver(observe).observe(hdr);
+  else window.addEventListener('resize',observe,{passive:true});
+})();
+
+/* Project explorer: native links and stacked panels until JS enhances them. */
+(function(){
+  var list=document.querySelector('[data-explore-tabs]');
+  if(!list)return;
+  var tabs=Array.from(list.querySelectorAll('a'));
+  var panels=tabs.map(function(tab){return document.getElementById(tab.hash.slice(1))});
+  if(panels.some(function(panel){return !panel}))return;
+  var active=-1;
+  list.setAttribute('role','tablist');
+  list.setAttribute('aria-label','Pool project type');
+  tabs.forEach(function(tab,i){
+    tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panels[i].id);
+    panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',tab.id);
+    tab.addEventListener('click',function(e){e.preventDefault();select(i,true)});
+    tab.addEventListener('keydown',function(e){
+      var n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+      if(n===undefined)return;
+      e.preventDefault();select(n,true);tabs[n].focus();
+    });
+  });
+  function select(i,motion){
+    if(i===active)return;
+    active=i;
+    tabs.forEach(function(tab,j){
+      tab.tabIndex=i===j?0:-1;tab.setAttribute('aria-selected',i===j?'true':'false');
+      panels[j].hidden=i!==j;panels[j].classList.toggle('explore-enter',i===j&&motion);
+    });
+  }
+  select(Math.max(0,tabs.findIndex(function(tab){return tab.hash===location.hash})),false);
+  list.closest('.pool-explorer').classList.add('explorer-ready');
+  window.addEventListener('hashchange',function(){
+    var index=tabs.findIndex(function(tab){return tab.hash===location.hash});
+    if(index!==-1)select(index,false);
+  });
+  var process=document.querySelector('.home-process');
+  if(process&&'IntersectionObserver' in window){
+    var once=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){process.classList.add('process-in');once.disconnect()}
+    },{threshold:.16});
+    once.observe(process);
+  }
 })();

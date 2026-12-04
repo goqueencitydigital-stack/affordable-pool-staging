@@ -676,6 +676,7 @@ main a:not([class]),.prose a,.planning-links a,.toc a{text-underline-offset:.19e
 }
 @media(max-width:490px){
   .coverage-list{grid-template-columns:minmax(0,1fr)}
+  .coverage-directory .sec-h h2{font-size:clamp(1.45rem,7.7vw,2.15rem);font-stretch:108%;overflow-wrap:anywhere}
   .service-guide-toc .wrap{display:grid}
   .service-guide-toc ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .service-guide-toc a{padding-inline:8px}
@@ -792,3 +793,68 @@ main a:not([class]),.prose a,.planning-links a,.toc a{text-underline-offset:.19e
 /* QA 2026-12-01: keep card links and mobile hero buttons at a readable size */
 .card .more,.shape-card .more,.post-card .more{font-size:.8rem}
 @media (max-width:900px) and (min-width:375px){.hero .btns .btn{font-size:.8rem;padding:12px 8px}}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url("../fonts/archivo-latin-v25.woff2") format("woff2")}
+
+/* Affordable Pool drawing board: the existing aqua tile, water and navy palette. */
+.pool-explorer{--board:#0b3341;--paper:#ecf7f7;--waterline:#99e5ed;--ease-water:cubic-bezier(.2,.68,.27,1);background:var(--paper);border-block:1px solid #bfdae0}
+.explore-intro{margin-bottom:clamp(20px,3vw,34px)}
+.explore-intro h2{font-size:clamp(1.75rem,4.35vw,4.25rem);line-height:1.02;margin:8px 0 12px;text-wrap:balance}
+.explore-intro>p:last-child{margin:0}
+.explore-kicker{font-family:var(--h);font-size:clamp(.75rem,.9vw,.88rem);text-transform:uppercase;letter-spacing:.1em;font-weight:850;color:#1b6074;margin:0}
+.explore-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#b0cdd4;border:1px solid #b0cdd4;border-bottom:0}
+.explore-tabs a{display:flex;gap:clamp(5px,1vw,12px);align-items:center;justify-content:center;min-height:52px;padding:8px 4px;background:#f9ffff;color:#114154;font-size:clamp(.75rem,1.3vw,1.04rem);font-weight:850;text-align:center;text-decoration:none}
+.explore-tabs a span{font-size:.75rem;color:#327288;font-variant-numeric:tabular-nums}
+.explore-tabs a:hover{background:#daf1f4}
+.explore-tabs a[aria-selected="true"]{background:var(--board);color:#fff}
+.explore-tabs a[aria-selected="true"] span{color:var(--waterline)}
+.explore-tabs a:focus-visible{outline:3px solid #1684a5;outline-offset:-4px;z-index:1}
+.explore-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:stretch;background:var(--board);color:#e2f1f3;border:1px solid #295768}
+.explore-panel[hidden]{display:none}
+.explore-panel+.explore-panel{margin-top:12px}
+.explorer-ready .explore-panel{margin:0}
+.explore-copy{padding:clamp(24px,4vw,58px);align-self:center}
+.explore-copy .explore-kicker{color:var(--waterline)}
+.explore-copy h3{color:white;font-size:clamp(1.4rem,2.85vw,2.75rem);line-height:1.03;margin:12px 0;text-wrap:balance}
+.explore-copy>p:not(.explore-kicker){max-width:43ch;margin:0}
+.explore-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:24px}
+.explore-links .btn{background:#a7eaf0;border-color:#a7eaf0;color:#0b3341;min-height:46px}
+.explore-links .btn:hover{background:#d3fbff}
+.explore-quote{display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:#ebfeff;font-weight:750;text-underline-offset:.23em}
+.explore-quote:hover{color:var(--waterline)}
+.explore-drawing{display:grid;align-content:center;justify-items:center;isolation:isolate;overflow:hidden;color:#bfeef2;padding:14px 16px 18px;min-width:0;border-left:1px solid #3b6673;background:linear-gradient(#63b4c222 1px,transparent 1px),linear-gradient(90deg,#63b4c222 1px,transparent 1px),#103f4e;background-size:24px 24px}
+.explore-drawing svg{width:min(100%,450px);height:auto;display:block}
+.explore-drawing>span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;text-align:center}
+.pool-outline{fill:#195d6e;stroke:#8bc4d0;stroke-width:1.5}
+.pool-water{fill:#2991a6;stroke:#b2f2f6;stroke-width:1.8}
+.pool-detail,.pool-callout{fill:none;stroke:#d2fbff;stroke-width:1.3}
+.pool-callout{stroke:#88d4e1;stroke-dasharray:3 4}
+.pool-point{fill:#d3fdff}
+.explorer-jump{display:inline-flex;align-items:center;gap:.55em;min-height:44px;color:#f0fdff;font-weight:800;text-underline-offset:.26em}
+.explorer-jump:hover{color:#b6f6ff}
+.explorer-jump span,.explore-quote span,.guide-action span{display:inline-block}
+.process-number{position:relative}
+.process-number::after{content:"";position:absolute;inset:0;border:1px solid #b1edf1;border-radius:inherit;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .explore-enter .explore-drawing svg{animation:pool-drawing-in 430ms var(--ease-water) both}
+  .explore-enter .pool-point{transform-box:fill-box;transform-origin:center;animation:pool-marker-in 460ms var(--ease-water) both}
+  .process-in .process-number::after{animation:pool-ripple 720ms cubic-bezier(.2,.68,.27,1) 1}
+  .process-in li:nth-child(2) .process-number::after{animation-delay:90ms}
+  .process-in li:nth-child(3) .process-number::after{animation-delay:180ms}
+  .process-in li:nth-child(4) .process-number::after{animation-delay:270ms}
+  .explorer-jump span,.explore-quote span,.guide-action span{transition:transform 200ms ease-out}
+  .explorer-jump:is(:hover,:focus-visible) span{transform:translateY(3px)}
+  .explore-quote:is(:hover,:focus-visible) span,.guide-action:is(:hover,:focus-visible) span{transform:translateX(3px)}
+}
+@keyframes pool-drawing-in{from{opacity:.5;transform:translate3d(0,7px,0) scale(.982)}to{opacity:1;transform:none}}
+@keyframes pool-marker-in{0%{opacity:0;transform:scale(.4)}65%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:none}}
+@keyframes pool-ripple{0%{opacity:0;transform:scale(.9)}26%{opacity:.68}100%{opacity:0;transform:scale(1.38)}}
+@media(max-width:740px){
+  .pool-explorer{padding-block:34px}
+  .explore-panel{grid-template-columns:1fr}
+  .explore-copy{padding:20px}
+  .explore-links{margin-top:14px;gap:4px 12px}
+  .explore-links .btn{width:auto;max-width:100%;padding:10px 13px;font-size:.8rem}
+  .explore-drawing{border-left:0;border-top:1px solid #3b6673;padding-block:0 12px}
+  .explore-drawing svg{width:min(100%,270px)}
+}
+@media(max-width:375px){.explore-tabs a span{display:none}}
